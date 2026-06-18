@@ -11,6 +11,7 @@ import { useState } from 'react'
 import {
   Button,
   Field,
+  FieldLabel,
   Input,
   Checkbox,
   Separator,
@@ -33,23 +34,23 @@ export default function LoginPage() {
 
   return (
     <TooltipProvider delayDuration={500}>
-      <div className="min-h-screen bg-bg flex items-center justify-center px-4">
-        <div className="w-full max-w-[400px]">
+      <div className="min-h-screen bg-bg flex items-center justify-center px-[var(--layout-space-loose)]">
+        <div className="w-full max-w-[400px] flex flex-col gap-[var(--layout-space-loose)]">
           {/* Logo + Brand */}
-          <div className="flex flex-col items-center gap-3 mb-8">
+          <div className="flex flex-col items-center gap-[var(--layout-space-tight)]">
             <Avatar alt="Acme Product" size={40} shape="square" color="blue" solid />
             <div className="text-center">
               <h1 className="text-h4 font-semibold text-fg-primary">歡迎回來</h1>
-              <p className="text-body text-fg-secondary mt-1">登入你的 Acme Product 帳號</p>
+              <p className="text-body text-fg-secondary">登入你的 Acme Product 帳號</p>
             </div>
           </div>
 
           {/* Login Card */}
           <div className="bg-surface border border-divider rounded-xl p-[var(--layout-space-loose)]">
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-              <Field label="電子郵件" htmlFor="login-email">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-[var(--layout-space-loose)]">
+              <Field required>
+                <FieldLabel>電子郵件</FieldLabel>
                 <Input
-                  id="login-email"
                   type="email"
                   placeholder="name@company.com"
                   value={email}
@@ -59,61 +60,51 @@ export default function LoginPage() {
                 />
               </Field>
 
-              <Field
-                label="密碼"
-                htmlFor="login-password"
-                rightElement={
-                  <button
-                    type="button"
-                    className="text-caption text-fg-accent hover:underline focus-visible:outline-none"
-                  >
-                    忘記密碼？
-                  </button>
-                }
-              >
-                <Input
-                  id="login-password"
-                  type="password"
-                  placeholder="輸入你的密碼"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autoComplete="current-password"
-                  required
-                />
-              </Field>
-
-              <div className="flex items-center gap-2">
-                <Checkbox
-                  id="remember-me"
-                  checked={rememberMe}
-                  onCheckedChange={(v) => setRememberMe(v === true)}
-                />
-                <label
-                  htmlFor="remember-me"
-                  className="text-body text-fg-secondary cursor-pointer select-none"
+              <div className="flex flex-col gap-[var(--layout-space-tight)]">
+                <Field required>
+                  <FieldLabel>密碼</FieldLabel>
+                  <Input
+                    type="password"
+                    placeholder="輸入你的密碼"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete="current-password"
+                    required
+                  />
+                </Field>
+                <button
+                  type="button"
+                  className="self-end text-caption text-fg-accent hover:underline focus-visible:outline-none"
                 >
-                  記住我
-                </label>
+                  忘記密碼?
+                </button>
               </div>
+
+              <Checkbox
+                id="remember-me"
+                label="記住我"
+                checked={rememberMe}
+                onCheckedChange={(v) => setRememberMe(v === true)}
+              />
 
               <Button
                 type="submit"
                 variant="primary"
                 size="md"
-                className="w-full mt-1"
+                className="w-full"
                 loading={loading}
               >
                 登入
               </Button>
             </form>
 
-            <div className="flex items-center gap-3 my-4">
+            <div className="flex items-center gap-[var(--layout-space-tight)] my-[var(--layout-space-loose)]">
               <Separator className="flex-1" />
               <span className="text-caption text-fg-muted">或</span>
               <Separator className="flex-1" />
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-[var(--layout-space-tight)]">
               <Button variant="secondary" size="md" className="w-full">
                 使用 Google 帳號繼續
               </Button>
@@ -123,8 +114,8 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <p className="text-center text-body text-fg-secondary mt-5">
-            還沒有帳號？{' '}
+          <p className="text-center text-body text-fg-secondary">
+            還沒有帳號?{' '}
             <a href="#" className="text-fg-accent hover:underline">
               免費註冊
             </a>
